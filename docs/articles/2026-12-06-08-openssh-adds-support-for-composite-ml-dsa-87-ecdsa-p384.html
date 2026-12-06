@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</title><style>
+:root { --bg:#f5f7fb; --panel:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#3b82f6; --brand2:#8b5cf6; }
+@media (prefers-color-scheme: dark){ :root { --bg:#0b1020; --panel:#11172a; --text:#e2e8f0; --muted:#94a3b8; --line:#24324a; --brand:#60a5fa; --brand2:#a78bfa; } }
+*{ box-sizing:border-box; }
+body { margin:0; background:linear-gradient(180deg,var(--bg),var(--bg)); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; line-height:1.6; }
+.wrap{ max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+.topbar{ display:flex; justify-content:space-between; align-items:center; padding:10px 0 16px; border-bottom:1px solid var(--line); }
+.brand{ font-weight:800; letter-spacing:.2px; color:var(--text); text-decoration:none; }
+.sub{ color:var(--muted); font-size:14px; }
+.hero{ margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(120deg, color-mix(in srgb, var(--brand) 12%, var(--panel)), color-mix(in srgb, var(--brand2) 12%, var(--panel))); }
+.hero h1{ margin:0 0 8px; font-size:34px; line-height:1.2; }
+.grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+.card{ border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--panel); box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+.card h2{ margin:0 0 6px; font-size:21px; line-height:1.3; }
+.meta{ color:var(--muted); font-size:13px; }
+.excerpt{ margin:10px 0 12px; color:var(--text); }
+a{ color:var(--brand); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.badge{ display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin-right:8px; background:color-mix(in srgb, var(--panel) 80%, var(--brand) 20%); }
+.actions{ display:flex; gap:14px; font-size:14px; }
+footer{ margin-top:28px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+.back{ font-size:14px; color:var(--muted); }
+</style></head><body><div class='wrap'>
+    <div class='topbar'><a class='brand' href='../index.html'>Daily Dev Articles</a><span class='sub'>Curated daily software reading</span></div>
+    <div class='hero'>
+      <a class='back' href='../index.html'>← Back to all digests</a>
+      <h1>OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</h1>
+      <p class='meta'><span class='badge'>Hacker News</span>Rank #8 · HN score 391 · 2026-12-06 05:37 UTC</p>
+      <div class='actions'><a href='https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94' target='_blank' rel='noopener'>Open original article ↗</a></div>
+    </div>
+    <div class='card'>
+      <h2>Summary</h2>
+      <p class='excerpt'>| | | 1 | | - /* $OpenBSD: ssh-keygen.c,v 1.513 2026/12/03 08:40:32 djm Exp $ */ | | | 1 | + /* $OpenBSD: ssh-keygen.c,v 1.514 2026/12/05 00:42:45 djm Exp $ */ | | 2 | 2 | /* | | 3 | 3 | * Author: Tatu Ylonen &lt;ylo@cs.hut.fi&gt; | | 4 | 4 | * Copyright (c) 1994 Tatu Ylonen &lt;ylo@cs.hut.fi&gt;, Espoo, Finland | | @@ -273,6 +273,10 @@ ask_filename(struct passwd *pw, const char *prompt) | | 273 | 273 | case KEY_MLDSA44_ED25519_CERT: | | 274 | 274 | name = _PATH_SSH_CLIENT_ID_MLDSA44_ED25519; | | 275 | 275 | break; | | | 276 | + case KEY_MLDSA87_P384: | | | 277 | + case KEY_MLDSA87_P384_CERT: | | | 278 | + name = _PATH_SSH_CLIENT_ID_MLDSA87_P384; | | | 279 | + break; | | 276 | 280 | default: | | 277 | 281 | fatal(&quot;bad key type&quot;); | | 278 | 282 | } | | @@ -1051,6 +1055,10 @@ do_gen_all_hostkeys(struct passwd *pw) | | 1051 | 1055 | #ifdef USE_MLDSA | | 1052 | 1056 | { &quot;mldsa44-ed25519&quot;, &quot;MLDSA44-ED25519&quot;, | | 1053 | 1057 | _PATH_HOST_MLDSA44_ED25519_KEY_FILE }, | | | 1058 | + # ifdef WITH_OPENSSL | | | 1059 | + { &quot;mldsa87-p384&quot;, &quot;MLDSA87-P384&quot;, | | | 1060 | + _PATH_HOST_MLDSA87_P384_KEY_FILE }, | | | 1061 | + # endif /* WITH_OPENSSL */ | | 1054 | 1062 | #endif | | 1055 | 1063 | { NULL, NULL, NULL } | | 1056 | 1064 | }; | | @@ -3444,8 +3452,8 @@ usage(void) | | 3444 | 3452 | fprintf(stderr, | | 3445 | 3453 | &quot;usage: ssh-keygen [-q] [-a rounds] [-b bits] [-C comment] [-f output_keyfile]\n&quot; | | 3446 | 3454 | &quot; [-m format] [-N new_passphrase] [-O option]\n&quot; | | 3447 | | - &quot; [-t ecdsa\|ecdsa-sk\|ed25519\|ed25519-sk\|mldsa44-ed25519\|rsa]\n&quot; | | 3448 | | - &quot; [-w provider] [-Z cipher]\n&quot; | | | 3455 | + &quot; [-t ecdsa\|ecdsa-sk\|ed25519\|ed25519-sk\|mldsa44-ed25519\|\n&quot; | | | 3456 | + &quot; mldsa87-p384\|rsa] [-w provider] [-Z cipher]\n&quot; | | 3449 | 3457 | &quot; ssh-keygen -p [-a rounds] [-f keyfile] [-m format] [-N new_passphrase]\n&quot; | | 3450 | 3458 | &quot; [-P old_passphrase] [-Z cipher]\n&quot; | | 3451 | 3459 | #ifdef WITH_OPENSSL | | | 0 commit comments</p>
+      <h2>Key Takeaways</h2>
+      <ul><li>Read full article for details.</li></ul>
+    </div>
+    <footer>Auto-generated daily digest entry.</footer>
+    </div></body></html>
