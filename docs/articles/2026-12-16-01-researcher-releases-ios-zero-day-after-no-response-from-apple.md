@@ -2,7 +2,7 @@
 
 - **Source:** Hacker News
 - **Rank (today):** #1
-- **Ranking metrics:** HN score 2035
+- **Ranking metrics:** HN score 2472
 - **Published (UTC):** 2026-12-15 16:03
 - **Original:** https://github.com/lostfnm/hotd0g
 

@@ -1,7 +1,7 @@
 # MNT Research: AI Policy
 
 - **Source:** Lobsters
-- **Rank (today):** #3
+- **Rank (today):** #4
 - **Ranking metrics:** RSS curated source
 - **Published (UTC):** 2026-12-15 07:21
 - **Original:** https://mntre.com/media/reform_md/2026-12-12-mnt-ai-policy.html
