@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>OpenCode ditches Electron for native Rust: up to 100x faster, 40 MB RAM</title><style>
+:root { --bg:#f5f7fb; --panel:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#3b82f6; --brand2:#8b5cf6; }
+@media (prefers-color-scheme: dark){ :root { --bg:#0b1020; --panel:#11172a; --text:#e2e8f0; --muted:#94a3b8; --line:#24324a; --brand:#60a5fa; --brand2:#a78bfa; } }
+*{ box-sizing:border-box; }
+body { margin:0; background:linear-gradient(180deg,var(--bg),var(--bg)); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; line-height:1.6; }
+.wrap{ max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+.topbar{ display:flex; justify-content:space-between; align-items:center; padding:10px 0 16px; border-bottom:1px solid var(--line); }
+.brand{ font-weight:800; letter-spacing:.2px; color:var(--text); text-decoration:none; }
+.sub{ color:var(--muted); font-size:14px; }
+.hero{ margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(120deg, color-mix(in srgb, var(--brand) 12%, var(--panel)), color-mix(in srgb, var(--brand2) 12%, var(--panel))); }
+.hero h1{ margin:0 0 8px; font-size:34px; line-height:1.2; }
+.grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+.card{ border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--panel); box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+.card h2{ margin:0 0 6px; font-size:21px; line-height:1.3; }
+.meta{ color:var(--muted); font-size:13px; }
+.excerpt{ margin:10px 0 12px; color:var(--text); }
+a{ color:var(--brand); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.badge{ display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin-right:8px; background:color-mix(in srgb, var(--panel) 80%, var(--brand) 20%); }
+.actions{ display:flex; gap:14px; font-size:14px; }
+footer{ margin-top:28px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+.back{ font-size:14px; color:var(--muted); }
+</style></head><body><div class='wrap'>
+    <div class='topbar'><a class='brand' href='../index.html'>Daily Dev Articles</a><span class='sub'>Curated daily software reading</span></div>
+    <div class='hero'>
+      <a class='back' href='../index.html'>← Back to all digests</a>
+      <h1>OpenCode ditches Electron for native Rust: up to 100x faster, 40 MB RAM</h1>
+      <p class='meta'><span class='badge'>Hacker News</span>Rank #2 · HN score 542 · 2026-12-17 15:01 UTC</p>
+      <div class='actions'><a href='https://opencode.ai/changelog/v2.6.0' target='_blank' rel='noopener'>Open original article ↗</a></div>
+    </div>
+    <div class='card'>
+      <h2>Summary</h2>
+      <p class='excerpt'>- v2.6.0 Goodbye Electron: Native Desktop and Web on Rune Up to 100× faster, as low as 40 MB CPU / 90 MB GPU in Windows Task Manager, and up to 40% smaller installers. We ditched Electron for Rust on Rune with fluid motion, zero Chromium at launch, automatic v2.5.1 migration, and the same app in your browser.#70567#70593 Experimental Psychoscript GUI Plugins Extend OpenCode Desktop with zero-build plain JavaScript (.js) plugins and a plugin.toml manifest, using the same contract our built-in browser, terminal, and review plugins run on. Install with opencode plugin add, approve permissions, and live-reload with --plugin-hot.#70596#70624 Automations Workbench and Live Edits Manage automations in a full-width workbench showing full scripts and arguments inline, and inspect a session&#x27;s automations inside the Details side panel.</p>
+      <h2>Key Takeaways</h2>
+      <ul><li>Edit automations in place without losing history or state, and set an optional timeout now that the 30-second code cap is gone.#70829#69833#69595 Auto-Compaction Matches Official Providers Long sessions now compact before they grow slow and expensive.</li><li>1M-context Claude models auto-compact near 367k tokens (matching Anthropic&#x27;s default instead of 850k), and direct OpenAI API keys cap GPT-6.1+ Sol and Terra at Codex&#x27;s 500k window.</li><li>Opt out anytime in config.#69198#70839 Two Levels of Subagents by Default Subagents can now delegate to their own subagents out of the box, with default nesting raised from 1 to 2 and general allowed to spawn child subagents.</li></ul>
+    </div>
+    <footer>Auto-generated daily digest entry.</footer>
+    </div></body></html>
