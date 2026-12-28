@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M4 Max on Linux: up to 2.8× the battery life</title><style>
+:root { --bg:#f5f7fb; --panel:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#3b82f6; --brand2:#8b5cf6; }
+@media (prefers-color-scheme: dark){ :root { --bg:#0b1020; --panel:#11172a; --text:#e2e8f0; --muted:#94a3b8; --line:#24324a; --brand:#60a5fa; --brand2:#a78bfa; } }
+*{ box-sizing:border-box; }
+body { margin:0; background:linear-gradient(180deg,var(--bg),var(--bg)); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; line-height:1.6; }
+.wrap{ max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+.topbar{ display:flex; justify-content:space-between; align-items:center; padding:10px 0 16px; border-bottom:1px solid var(--line); }
+.brand{ font-weight:800; letter-spacing:.2px; color:var(--text); text-decoration:none; }
+.sub{ color:var(--muted); font-size:14px; }
+.hero{ margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(120deg, color-mix(in srgb, var(--brand) 12%, var(--panel)), color-mix(in srgb, var(--brand2) 12%, var(--panel))); }
+.hero h1{ margin:0 0 8px; font-size:34px; line-height:1.2; }
+.grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+.card{ border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--panel); box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+.card h2{ margin:0 0 6px; font-size:21px; line-height:1.3; }
+.meta{ color:var(--muted); font-size:13px; }
+.excerpt{ margin:10px 0 12px; color:var(--text); }
+a{ color:var(--brand); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.badge{ display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin-right:8px; background:color-mix(in srgb, var(--panel) 80%, var(--brand) 20%); }
+.actions{ display:flex; gap:14px; font-size:14px; }
+footer{ margin-top:28px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+.back{ font-size:14px; color:var(--muted); }
+</style></head><body><div class='wrap'>
+    <div class='topbar'><a class='brand' href='../index.html'>Daily Dev Articles</a><span class='sub'>Curated daily software reading</span></div>
+    <div class='hero'>
+      <a class='back' href='../index.html'>← Back to all digests</a>
+      <h1>M4 Max on Linux: up to 2.8× the battery life</h1>
+      <p class='meta'><span class='badge'>Hacker News</span>Rank #1 · HN score 739 · 2026-12-28 00:56 UTC</p>
+      <div class='actions'><a href='https://axxzywastaken.github.io/aurora-feed/' target='_blank' rel='noopener'>Open original article ↗</a></div>
+    </div>
+    <div class='card'>
+      <h2>Summary</h2>
+      <p class='excerpt'>This is one 16-inch MacBook Pro, measured before and after 18 battery fixes to Linux, plus work on the graphics driver and the desktop. It now uses 32% to 64% less power, depending on what you are doing. Hours show how long a full battery would last if you did only that one thing, calculated from the measured power draw.</p>
+      <h2>Key Takeaways</h2>
+      <ul><li>The screen was very dim (30 out of 1000), so expect less at higher brightness.</li><li>Hours on a full battery.</li><li>Before After macOS, idle only Screen on, doing nothingThe desktop is just sitting there Before 28.5 h3.49 W After 41.9 h2.38 W macOS 20.8 h4.78 W 1.5× longer32% less power 32% less1.11 W saved Light desktop useWindows and menus updating Before 18.1 h5.50 W After 32.7 h3.04 W 1.8× longer45% less power 45% less2.46 W saved Video in a window1080p at 60 fps in a video player Before 11.3 h8.83 W After 31.6 h3.16 W 2.8× longer64% less power 64% less5.67 W saved Video in the browser1080p at 60 fps on a web page Before 11.7 h8.50 W After 28.0 h3.56 W 2.4× longer58% less power 58% less4.94 W saved Nonstop scrollingA page moving constantly at 120 fps Before 6.4 h15.50 W After 17.5 h5.71 W 2.7× longer63% less power 63% less9.79 W saved Exact measurements for each test Test Before Aftermedian Afterlowest Change Full battery Technical notes Screen on, doing nothingStatic idle 3.49 W 2.38 W 2.34 W -32%-1.11 W 28.5 → 41.9 h Linux 7.4 k304, bl=30 Light desktop useActive desktop 5.50 W 3.04 W 2.91 W -45%-2.46 W 18.1 → 32.7 h 60 Hz UI compositing, DCS 0 / SOC 0 Video in a windowWindowed mpv 1080p60 8.83 W 3.16 W 3.07 W -64%-5.67 W 11.3 → 31.6 h plane[45] NV12 hardware underlay, 0.6 GPU IRQ/s Video in the browserBrowser video 1080p60 8.50 W 3.56 W 3.31 W -58%-4.94 W 11.7 → 28.0 h Helium, VP9, VA-API hardware decode, 120.7 GPU IRQ/s Nonstop scrolling120fps nonstop scroll 15.50 W 5.71 W 5.64 W -63%-9.79 W 6.4 → 17.5 h fps=120 long=0, host_gpu 31‰, DCS 0 / SOC 0, 483.1 GPU IRQ/s - Half the idle power of macOS - 2.38 W here, 4.78 W on macOS at matching screen brightness.</li></ul>
+    </div>
+    <footer>Auto-generated daily digest entry.</footer>
+    </div></body></html>
