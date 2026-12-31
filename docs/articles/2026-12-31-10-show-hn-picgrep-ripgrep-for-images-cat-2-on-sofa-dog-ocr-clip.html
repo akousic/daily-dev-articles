@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP</title><style>
+:root { --bg:#f5f7fb; --panel:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#3b82f6; --brand2:#8b5cf6; }
+@media (prefers-color-scheme: dark){ :root { --bg:#0b1020; --panel:#11172a; --text:#e2e8f0; --muted:#94a3b8; --line:#24324a; --brand:#60a5fa; --brand2:#a78bfa; } }
+*{ box-sizing:border-box; }
+body { margin:0; background:linear-gradient(180deg,var(--bg),var(--bg)); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; line-height:1.6; }
+.wrap{ max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+.topbar{ display:flex; justify-content:space-between; align-items:center; padding:10px 0 16px; border-bottom:1px solid var(--line); }
+.brand{ font-weight:800; letter-spacing:.2px; color:var(--text); text-decoration:none; }
+.sub{ color:var(--muted); font-size:14px; }
+.hero{ margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(120deg, color-mix(in srgb, var(--brand) 12%, var(--panel)), color-mix(in srgb, var(--brand2) 12%, var(--panel))); }
+.hero h1{ margin:0 0 8px; font-size:34px; line-height:1.2; }
+.grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+.card{ border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--panel); box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+.card h2{ margin:0 0 6px; font-size:21px; line-height:1.3; }
+.meta{ color:var(--muted); font-size:13px; }
+.excerpt{ margin:10px 0 12px; color:var(--text); }
+a{ color:var(--brand); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.badge{ display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin-right:8px; background:color-mix(in srgb, var(--panel) 80%, var(--brand) 20%); }
+.actions{ display:flex; gap:14px; font-size:14px; }
+footer{ margin-top:28px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+.back{ font-size:14px; color:var(--muted); }
+</style></head><body><div class='wrap'>
+    <div class='topbar'><a class='brand' href='../index.html'>Daily Dev Articles</a><span class='sub'>Curated daily software reading</span></div>
+    <div class='hero'>
+      <a class='back' href='../index.html'>← Back to all digests</a>
+      <h1>Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP</h1>
+      <p class='meta'><span class='badge'>Hacker News</span>Rank #10 · HN score 192 · 2026-12-31 07:55 UTC</p>
+      <div class='actions'><a href='https://github.com/sunmodza/picgrep' target='_blank' rel='noopener'>Open original article ↗</a></div>
+    </div>
+    <div class='card'>
+      <h2>Summary</h2>
+      <p class='excerpt'>Count objects · Check spatial layout · Match OCR text · Filter exclusions · Find duplicates · Search with CLIP 100% local · Offline-ready · Read-only · Zero telemetry Detections from picgrep -r &quot;cat{2} on sofa -dog&quot; (layout composed for illustration): 3 matches kept (top), 3 filtered out because of -dog, only 1 cat, or no sofa (bottom). One command installs picgrep, bundles ONNX Runtime, and sets up the starter models (blur/color, object detection, and OCR) on macOS, Linux, and Windows: # macOS / Linux curl -fsSL https://sunmodza.github.io/picgrep/install.sh | sh# Windows (PowerShell) irm https://sunmodza.github.io/picgrep/install.ps1 | iex Other install &amp; update options (Homebrew, Scoop, Cargo, Docker, self-update) # Update anytime (verifies SHA-256 and safely swaps binaries even on Windows) picgrep update # update to latest release (or `picgrep update --check`) # Package managers brew tap sunmodza/picgrep https://github.com/sunmodza/picgrep brew install sunmodza/picgrep/picgrep scoop install https://raw.githubusercontent.com/sunmodza/picgrep/main/packaging/scoop/picgrep.json cargo binstall picgrep-cli # or: cargo install --git https://github.com/sunmodza/picgrep picgrep-cli docker run -i --rm -v &quot;$PWD:/data:ro&quot; ghcr.io/sunmodza/picgrep:latest Run your first queries immediately: # Object counts, positions, and exclusions picgrep -r &quot;cat{2} on sofa -dog&quot; ./photos # QA screenshots: sharp, light-mode pages with &quot;Error 500&quot; near the top picgrep -r -l &#x27;-dark text:/Error 500/ @top&#x27; ./screenshots # Receipts &amp; invoices: sharp photos with a person and an invoice number picgrep -r &#x27;-blur person text:/INV-\d+/&#x27; ./invoices # Open-ended CLIP search combined with object/quality filters picgrep -r --top 10 &#x27;-blur clip:&quot;wild animals in nature&quot; -person&#x27; ./photos # Find visually similar or near-duplicate photos (works offline, zero models needed) picgrep -r --similar ./ref.jpg --top 10 ./photos # Render matches into one labeled grid image (great for quick review or Vision LLMs) picgrep -r --limit 16 --contact-sheet review.jpg &#x27;-blur person text:/INV-\d+/&#x27; ./invoices Vision models hit image limits and burn millions of tokens when asked to inspect folders of screenshots, UI diffs, or photo datasets. picgrep lets your agent filter locally in milliseconds, return matching file paths or JSON, or hand back one labeled contact sheet instead of opening 50 raw images.</p>
+      <h2>Key Takeaways</h2>
+      <ul><li>Measured on unmodified @mariozechner/pi-coding-agent across 3 labs (Claude Haiku 5.5, GPT-6 Luna, Qwen4 35B — 45 live trials, 1 run per model × arm × task on blind shuffled folders with identical Python/PIL tools in every arm, using picgrep v0.2.1 vs rclip v5.1.6).</li><li>Read the full report in docs/AGENTIC_BENCHMARK.md.</li><li>| Agent Setup (15 Trials / Arm) | Avg Accuracy (F1) | Pass Rate | Total Tokens | Images Opened | Total API Cost | Avg Speed | |---|---|---|---|---|---|---| | Agent + picgrep Skill | 0.953 (#1 on every model) | 100% | 1.61M (3.2× fewer) | 50 (7.8× fewer) | $0.087 (1.8× cheaper) | 45.2 s (1.85× faster) | | Agent + rclip Skill | 0.918 | 100% | 3.93M | 270 | $0.128 | 66.5 s | | Vanilla Agent (Python/PIL) | 0.787 | 86.7% | 5.09M | 390 | $0.154 | 83.6 s | On exclusion queries (&quot;people with no cars, buses, or trucks&quot;), picgrep used 26.5× fewer tokens and opened 0 raw images while beating both baseline and rclip in accuracy.</li></ul>
+    </div>
+    <footer>Auto-generated daily digest entry.</footer>
+    </div></body></html>
